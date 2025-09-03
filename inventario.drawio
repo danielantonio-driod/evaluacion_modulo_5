@@ -1,0 +1,25 @@
+<mxfile host="65bd71144e">
+    <diagram id="erd-inventario" name="ERD">
+        <mxGraphModel dx="736" dy="599" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="prod" value="productos&#xa;----------------&#xa;PK producto_id&#xa;nombre (NN)&#xa;descripcion&#xa;precio (NN,&gt;0)&#xa;stock (NN,≥0)&#xa;activo (NN)" style="shape=swimlane;childLayout=stackLayout;rounded=1;horizontal=1;startSize=130;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="80" y="80" width="240" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="prov" value="proveedores&#xa;----------------&#xa;PK proveedor_id&#xa;nombre (NN)&#xa;direccion&#xa;telefono&#xa;email (UNQ)" style="shape=swimlane;childLayout=stackLayout;rounded=1;horizontal=1;startSize=130;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="420" y="80" width="240" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="tx" value="transacciones&#xa;----------------&#xa;PK transaccion_id&#xa;tipo {COMPRA|VENTA}&#xa;fecha (NN)&#xa;cantidad (&gt;0)&#xa;FK producto_id&#xa;FK proveedor_id (COMPRA)&#xa;precio_unitario&#xa;nota" style="shape=swimlane;childLayout=stackLayout;rounded=1;horizontal=1;startSize=160;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="250" y="320" width="280" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel1" style="endArrow=block;endSize=8;strokeWidth=2" parent="1" source="tx" target="prod" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel2" style="endArrow=block;endSize=8;strokeWidth=2" parent="1" source="tx" target="prov" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
